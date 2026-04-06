@@ -33,6 +33,13 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# data (contains secrets)
+/data/connections.json
+/data/connections.json.bak
+/data/s3compass.db
+/data/s3compass.db-wal
+/data/s3compass.db-shm
+
 # vercel
 .vercel
 

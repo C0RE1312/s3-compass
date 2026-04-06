@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16-black?logo=next.js" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/TypeScript-5-blue?logo=typescript" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind-4-38bdf8?logo=tailwindcss" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
+</p>
+
+# S3 Compass
+
+A web-based S3 file manager. Browse, upload, download, preview, and manage files across multiple S3-compatible storage services — no login required.
+
+Think **Redis Insight, but for S3.**
+
+## Features
+
+- **Multi-connection** — manage multiple S3-compatible services (AWS, Hetzner, MinIO, R2, etc.)
+- **File browser** — navigate folders, upload (drag & drop), download, delete, create folders
+- **File preview** — images, video, audio, PDF, JSON (tree view), CSV (sortable table), text, code
+- **Presigned URL sharing** — generate shareable links with custom expiry (1h to 7d)
+- **Storage analytics** — bucket size, file type breakdown, largest files, growth trends
+- **Favorites & recent files** — bookmark paths and track recently accessed files
+- **Health checks** — auto-ping connections every 60s with status indicators
+- **Export/import** — encrypted backup & restore of connection configs
+- **Keyboard navigation** — arrows, Enter, Delete, `/` to search, Space to select
+- **Column sorting & pagination** — sort by name/size/date, load more for large buckets
+- **Dark/light mode** — system-aware theme toggle
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/C0RE1312/s3-compass.git
+cd s3-compass
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and add your first S3 connection.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### S3-Compatible Services
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+When adding a connection, set your **endpoint**, **region**, and enable **Force Path Style** (required for most non-AWS services).
 
-## Learn More
+| Field | Hetzner | MinIO |
+|-------|---------|-------|
+| Endpoint | `https://fsn1.your-objectstorage.com` | `http://localhost:9000` |
+| Region | `fsn1` | `us-east-1` |
+| Force Path Style | `true` | `true` |
 
-To learn more about Next.js, take a look at the following resources:
+## Security
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+S3 Compass is designed for **internal/local use** with no built-in authentication. Credentials are stored in a local SQLite database (`data/s3compass.db`). Do not expose to the public internet without adding your own auth layer.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contributing
 
-## Deploy on Vercel
+Contributions are welcome! Please open an issue first to discuss what you'd like to change.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[MIT](LICENSE)
